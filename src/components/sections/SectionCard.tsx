@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /**
  * Optional guest identity for a card. Games like ArcZero announce themselves in
@@ -17,6 +18,10 @@ export interface CardTheme {
   hoverBackground?: string;
   /** Title letter-spacing. Short wordmarks take more; long titles need less. */
   titleTracking?: string;
+  /** Extra background-image layers drawn over the background (a faint texture). */
+  pattern?: string;
+  /** Hover glow colour for playable cards; defaults to the accent. */
+  glow?: string;
 }
 
 interface SectionCardProps {
@@ -35,6 +40,12 @@ interface SectionCardProps {
   onClick?: (e: React.MouseEvent) => void;
   theme?: CardTheme;
   ariaLabel?: string;
+  /** Game-card feel: tilts toward the pointer, lifts and glows on hover, presses on click. */
+  playable?: boolean;
+  /** Title font-size; defaults to clamp(1.5rem, 7vw, 2.5rem). Grid cards need smaller. */
+  titleSize?: string;
+  /** Stretch to the grid cell's height, with the CTA pinned to the bottom. */
+  fill?: boolean;
 }
 
 export function SectionCard({
@@ -49,23 +60,60 @@ export function SectionCard({
   onClick,
   theme,
   ariaLabel,
+  playable,
+  titleSize,
+  fill,
 }: SectionCardProps) {
   const themed = !!theme;
+  const { prefersReducedMotion } = useReducedMotion();
+  const cardRef = useRef<HTMLElement | null>(null);
+  const motion = !!playable && !prefersReducedMotion;
+
+  // The tilt follows the pointer through CSS variables, so moving the mouse
+  // never re-renders the card.
+  const setVars = (vars: Record<string, string>) => {
+    const el = cardRef.current;
+    if (el) for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, v);
+  };
+  const playableHandlers = motion
+    ? {
+        onMouseMove: (e: React.MouseEvent<HTMLElement>) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          setVars({ "--rx": `${(-y * 8).toFixed(2)}deg`, "--ry": `${(x * 10).toFixed(2)}deg`, "--lift": "-6px" });
+        },
+        onMouseLeave: () => setVars({ "--rx": "0deg", "--ry": "0deg", "--lift": "0px", "--press": "1" }),
+        onMouseDown: () => setVars({ "--press": "0.96" }),
+        onMouseUp: () => setVars({ "--press": "1" }),
+      }
+    : {};
 
   const shell: CSSProperties = themed
     ? {
-        background: theme!.background,
+        background: theme!.pattern ? `${theme!.pattern}, ${theme!.background}` : theme!.background,
         border: `1px solid ${theme!.border}`,
         borderRadius: 4,
         fontFamily: theme!.fontFamily,
       }
     : {};
+  if (playable) {
+    (shell as Record<string, string>)["--glow"] = theme?.glow ?? theme?.accent ?? "hsl(var(--accent))";
+  }
 
   const dim = themed ? { color: theme!.dim ?? "rgba(255,255,255,0.5)" } : undefined;
   const bodyCol = themed ? { color: theme!.body ?? "rgba(255,255,255,0.7)" } : undefined;
 
   const inner = (
     <>
+      {motion && (
+        // a band of light that sweeps across the card on hover, like a foil trading card
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"
+          style={{ background: "linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.10) 50%, transparent 65%)" }}
+        />
+      )}
       {(eyebrow || meta) && (
         <div className="flex items-baseline justify-between gap-x-3 gap-y-1 flex-wrap mb-2">
           {eyebrow && (
@@ -90,7 +138,7 @@ export function SectionCard({
       <h3
         className={`leading-tight break-words mb-1 font-normal ${themed ? "" : "text-phosphor"}`}
         style={{
-          fontSize: "clamp(1.5rem, 7vw, 2.5rem)",
+          fontSize: titleSize ?? "clamp(1.5rem, 7vw, 2.5rem)",
           letterSpacing: theme?.titleTracking ?? "0.02em",
           ...(themed ? { color: theme!.accent } : {}),
         }}
@@ -124,7 +172,7 @@ export function SectionCard({
       )}
 
       <span
-        className={`inline-flex items-center justify-center min-h-[38px] px-5 py-2 text-xs sm:text-[13px] border rounded-[2px] transition-colors duration-150 ${
+        className={`${fill ? "mt-auto self-start " : ""}inline-flex items-center justify-center min-h-[38px] px-5 py-2 text-xs sm:text-[13px] border rounded-[2px] transition-colors duration-150 ${
           themed ? "" : "border-border/70 text-phosphor group-hover:border-phosphor group-hover:bg-phosphor/10"
         }`}
         style={
@@ -139,21 +187,41 @@ export function SectionCard({
   );
 
   const shellClass =
-    `group block w-full text-left font-mono p-5 sm:p-7 mb-6 no-underline cursor-pointer ` +
+    `group block w-full text-left font-mono p-5 sm:p-7 no-underline cursor-pointer ` +
+    (fill ? "h-full flex flex-col " : "mb-6 ") +
+    (playable
+      ? "relative overflow-hidden will-change-transform [transform:perspective(900px)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))_translateY(var(--lift,0px))_scale(var(--press,1))] transition-[transform,box-shadow] duration-200 ease-out hover:shadow-[0_14px_40px_-10px_var(--glow)] focus-visible:shadow-[0_14px_40px_-10px_var(--glow)] "
+      : "") +
     (themed
       ? "hover:brightness-110 focus-visible:outline-none focus-visible:ring-1"
       : "border border-border/60 hover:border-phosphor/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-phosphor/60 bg-transparent transition-colors");
 
   if (href) {
     return (
-      <a href={href} onClick={onClick} className={shellClass} style={shell} aria-label={ariaLabel}>
+      <a
+        ref={(el) => (cardRef.current = el)}
+        href={href}
+        onClick={onClick}
+        className={shellClass}
+        style={shell}
+        aria-label={ariaLabel}
+        {...playableHandlers}
+      >
         {inner}
       </a>
     );
   }
 
   return (
-    <button type="button" onClick={onClick} className={shellClass} style={shell} aria-label={ariaLabel}>
+    <button
+      ref={(el) => (cardRef.current = el)}
+      type="button"
+      onClick={onClick}
+      className={shellClass}
+      style={shell}
+      aria-label={ariaLabel}
+      {...playableHandlers}
+    >
       {inner}
     </button>
   );
