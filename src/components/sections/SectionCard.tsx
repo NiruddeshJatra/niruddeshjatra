@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /**
@@ -75,6 +75,10 @@ export function SectionCard({
     const el = cardRef.current;
     if (el) for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, v);
   };
+  // If reduced motion is switched on mid-hover, the handlers go away; put the card back flat.
+  useEffect(() => {
+    if (!motion) setVars({ "--rx": "0deg", "--ry": "0deg", "--lift": "0px", "--press": "1" });
+  }, [motion]);
   const playableHandlers = motion
     ? {
         onMouseMove: (e: React.MouseEvent<HTMLElement>) => {
@@ -189,9 +193,11 @@ export function SectionCard({
   const shellClass =
     `group block w-full text-left font-mono p-5 sm:p-7 no-underline cursor-pointer ` +
     (fill ? "h-full flex flex-col " : "mb-6 ") +
-    (playable
+    (motion
       ? "relative overflow-hidden will-change-transform [transform:perspective(900px)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))_translateY(var(--lift,0px))_scale(var(--press,1))] transition-[transform,box-shadow] duration-200 ease-out hover:shadow-[0_14px_40px_-10px_var(--glow)] focus-visible:shadow-[0_14px_40px_-10px_var(--glow)] "
-      : "") +
+      : playable
+        ? "relative overflow-hidden "
+        : "") +
     (themed
       ? "hover:brightness-110 focus-visible:outline-none focus-visible:ring-1"
       : "border border-border/60 hover:border-phosphor/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-phosphor/60 bg-transparent transition-colors");

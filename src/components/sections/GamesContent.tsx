@@ -136,6 +136,8 @@ const GamesContent = () => {
   // Every game opens through the same portal ArcZero uses: a scramble into
   // "<game> standby", then the game's own page.
   const play = (game: Game) => (e: React.MouseEvent) => {
+    // a new-tab or new-window click keeps the link's own behaviour
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     firePortal({
       destination: game.destination,
