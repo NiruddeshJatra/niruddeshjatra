@@ -185,7 +185,8 @@ const FileExplorer = ({ currentSection, onSectionChange, headerAction, navClassN
             const isFocused = focusedItemIndex === index;
             const isExpanded = file.isContainer && file.id ? expandedFolders.has(file.id) : false;
             const depth = getDepth(file);
-            const indentClass = depth === 0 ? 'pl-1' : depth === 1 ? 'pl-4' : 'pl-7';
+            // each level steps in by one chevron and its gap, so a child sits under its parent's folder icon
+            const indent = { paddingLeft: `${4 + depth * 16}px` };
             const Chevron = isExpanded ? ChevronDown : ChevronRight;
 
             if (file.isContainer) {
@@ -195,10 +196,11 @@ const FileExplorer = ({ currentSection, onSectionChange, headerAction, navClassN
                     data-file-button
                     onClick={() => { if (file.id) toggleFolder(file.id); if (file.section) onSectionChange(file.section); }}
                     className={`
-                      w-full flex items-center gap-1 ${indentClass} pr-2 py-0.5 text-xs text-left
+                      w-full flex items-center gap-1 pr-2 py-0.5 text-xs text-left
                       transition-colors duration-150 text-muted-foreground hover:text-foreground
                       ${isFocused ? 'ring-1 ring-primary ring-inset' : ''}
                     `}
+                    style={indent}
                     aria-expanded={isExpanded}
                     type="button"
                   >
@@ -216,7 +218,7 @@ const FileExplorer = ({ currentSection, onSectionChange, headerAction, navClassN
                   data-file-button
                   onClick={() => file.section && onSectionChange(file.section)}
                   className={`
-                    w-full flex items-center gap-1.5 ${indentClass} pr-2 py-0.5 text-xs text-left
+                    w-full flex items-center gap-1 pr-2 py-0.5 text-xs text-left
                     transition-colors duration-150 focus-visible:focus-visible
                     ${isActive
                       ? 'bg-muted text-primary font-medium'
@@ -224,10 +226,12 @@ const FileExplorer = ({ currentSection, onSectionChange, headerAction, navClassN
                     }
                     ${isFocused ? 'ring-1 ring-primary ring-inset' : ''}
                   `}
+                  style={indent}
                   aria-current={isActive ? 'page' : undefined}
                   role="menuitem"
                   type="button"
                 >
+                  <span className="w-3 shrink-0" aria-hidden="true" />{/* where a folder has its chevron */}
                   <file.icon
                     className={`w-3 h-3 shrink-0 ${isActive ? 'text-phosphor' : ''}`}
                     aria-hidden="true"
