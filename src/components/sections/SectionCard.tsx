@@ -46,6 +46,9 @@ interface SectionCardProps {
   titleSize?: string;
   /** Stretch to the grid cell's height, with the CTA pinned to the bottom. */
   fill?: boolean;
+  /** A small extra control in the bottom-right corner, level with the CTA. It sits on top of the
+   *  card rather than inside it, because the card is itself a link and a link can't hold another. */
+  corner?: ReactNode;
 }
 
 export function SectionCard({
@@ -63,6 +66,7 @@ export function SectionCard({
   playable,
   titleSize,
   fill,
+  corner,
 }: SectionCardProps) {
   const themed = !!theme;
   const { prefersReducedMotion } = useReducedMotion();
@@ -202,8 +206,7 @@ export function SectionCard({
       ? "hover:brightness-110 focus-visible:outline-none focus-visible:ring-1"
       : "border border-border/60 hover:border-phosphor/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-phosphor/60 bg-transparent transition-colors");
 
-  if (href) {
-    return (
+  const card = href ? (
       <a
         ref={(el) => (cardRef.current = el)}
         href={href}
@@ -215,10 +218,7 @@ export function SectionCard({
       >
         {inner}
       </a>
-    );
-  }
-
-  return (
+  ) : (
     <button
       ref={(el) => (cardRef.current = el)}
       type="button"
@@ -230,6 +230,14 @@ export function SectionCard({
     >
       {inner}
     </button>
+  );
+
+  if (!corner) return card;
+  return (
+    <div className={`relative ${fill ? "h-full" : ""}`}>
+      {card}
+      <div className="absolute bottom-5 right-5 sm:bottom-7 sm:right-7">{corner}</div>
+    </div>
   );
 }
 
