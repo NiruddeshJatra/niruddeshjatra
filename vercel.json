@@ -10,6 +10,11 @@
       ],
       "destination": "https://niruddeshjatra.space/$1",
       "permanent": true
+    },
+    {
+      "source": "/games/:slug(tic-tac-toe|dots-and-boxes|guess-the-number|snake)",
+      "destination": "/games/:slug/",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -24,6 +29,14 @@
     {
       "source": "/games/arczero/:path*",
       "destination": "https://arczero.vercel.app/:path*"
+    },
+    {
+      "source": "/games/:slug(tic-tac-toe|dots-and-boxes|guess-the-number|snake)/",
+      "destination": "https://games-nj-production.vercel.app/:slug/"
+    },
+    {
+      "source": "/games/:slug(tic-tac-toe|dots-and-boxes|guess-the-number|snake)/:path*",
+      "destination": "https://games-nj-production.vercel.app/:slug/:path*"
     },
     {
       "source": "/(.*)",

@@ -15,8 +15,8 @@ const ARCZERO_THEME: CardTheme = {
   dim: 'rgba(255, 255, 255, 0.5)',
 };
 
-// The four classics are pygame games built for the browser with pygbag and
-// served from public/games/<slug>/. Every card shares ArcZero's type and its
+// The four classics are pygame games built for the browser with pygbag in the
+// games repo; vercel.json forwards /games/<slug>/ to its deployment. Every card shares ArcZero's type and its
 // dark, see-through card; each game keeps its identity through its accent
 // colour and a faint texture (chalk smudge, ruled paper, brushed steel, LCD
 // pixels). Text colours were checked against the card for WCAG AA contrast.
