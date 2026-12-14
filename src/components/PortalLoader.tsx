@@ -4,6 +4,10 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export type PortalDestination =
   | "> arczero standby"
+  | "> tic tac toe standby"
+  | "> dots & boxes standby"
+  | "> guess the number standby"
+  | "> snake standby"
   | "> entering the workshop"
   | "> entering the writing"
   | "> entering the journal";
