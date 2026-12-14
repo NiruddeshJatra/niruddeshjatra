@@ -118,7 +118,7 @@ const GamesContent = () => {
     <div className="pl-2 mb-6">
       <p className="text-sm mb-1"><span className="text-phosphor">&gt; </span>games/</p>
       <p className="text-sm mb-1"><span className="text-phosphor">&gt; </span>things i made that you can play.</p>
-      <p className="text-sm mb-1"><span className="text-phosphor">&gt; </span>each one is its own world, deployed separately.</p>
+      <p className="text-sm mb-1"><span className="text-phosphor">&gt; </span>each one is its own world, with its own look.</p>
     </div>
 
     <div className="text-phosphor-dim text-sm mt-10 mb-4 font-mono">// deployed</div>
