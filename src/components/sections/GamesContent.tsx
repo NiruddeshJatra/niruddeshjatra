@@ -1,7 +1,6 @@
 import React from "react";
-import { firePortal } from "@/hooks/useLoader";
+import { openGame } from "@/games/manifest";
 import SEO from "../SEO";
-import type { PortalDestination } from "@/components/PortalLoader";
 import SectionCard, { type CardTheme } from "./SectionCard";
 
 // ArcZero announces itself in its own palette, not the site's phosphor tokens.
@@ -30,7 +29,6 @@ interface Game {
   tagline: string;
   description: string;
   facets: string;
-  destination: PortalDestination;
   theme: CardTheme;
 }
 
@@ -43,7 +41,6 @@ const GAMES: Game[] = [
     description:
       "a two-minute physics puzzle disguised as an arcade reflex game. you read a falling parabola, launch a rising one, and meet them in the air — one shot at a time, one second of commitment at a time.",
     facets: "10 levels · daily challenge · leaderboards · endless mode",
-    destination: "> arczero standby",
     theme: ARCZERO_THEME,
   },
   {
@@ -54,7 +51,6 @@ const GAMES: Game[] = [
     description:
       "the first game anyone learns, on a blackboard in chalk. the 3x3 grid for two, and bigger boards for three or four players where you need four in a row.",
     facets: "2-4 players · vs computer · online with a room code · ratings",
-    destination: "> tic tac toe standby",
     theme: {
       accent: "#f3e7a1",
       border: "rgba(243, 231, 161, 0.35)",
@@ -75,7 +71,6 @@ const GAMES: Game[] = [
     description:
       "the back-of-the-notebook game from school. draw a line, close a box, take another turn. the grid grows with the number of players.",
     facets: "2-4 players · vs computer · online with a room code · ratings",
-    destination: "> dots & boxes standby",
     theme: {
       accent: "#a0baff",
       border: "rgba(160, 186, 255, 0.35)",
@@ -96,7 +91,6 @@ const GAMES: Game[] = [
     description:
       "a number from 1 to 100 is locked in the safe. take turns turning the dial; every guess narrows the range for everyone. crack it first, three times, to win.",
     facets: "2-4 players · vs computer · online with a room code · ratings",
-    destination: "> guess the number standby",
     theme: {
       accent: "#e0b860",
       border: "rgba(224, 184, 96, 0.38)",
@@ -117,7 +111,6 @@ const GAMES: Game[] = [
     description:
       "the old phone game on a green screen, now with up to four snakes on one board. last snake moving wins. online, everyone plays live on the same board.",
     facets: "2-4 snakes · vs computer · live online · ratings",
-    destination: "> snake standby",
     theme: {
       accent: "#acd66e",
       border: "rgba(172, 214, 110, 0.35)",
@@ -139,13 +132,7 @@ const GamesContent = () => {
     // a new-tab or new-window click keeps the link's own behaviour
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    firePortal({
-      destination: game.destination,
-      sessionKey: `ncs_portal_seen_${game.slug}`,
-      onComplete: () => {
-        window.location.href = `/games/${game.slug}/`;
-      },
-    });
+    openGame(game.slug);
   };
 
   return (

@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import { Folder, File, ChevronRight, ChevronLeft, ChevronDown } from "lucide-react";
 import { useListKeyboardNavigation } from '../hooks/useKeyboardNavigation';
+import { GAMES, gameSection } from '../games/manifest';
 
 export interface FileItem {
   id?: string;
@@ -21,7 +22,8 @@ interface FileExplorerProps {
 export const files: FileItem[] = [
   { id: 'me', name: 'me/', section: '', icon: Folder, isContainer: true },
   { name: 'about.md', section: 'about', icon: File, parent: 'me' },
-  { name: 'games/', section: 'games', icon: Folder },
+  { id: 'games', name: 'games/', section: 'games', icon: Folder, isContainer: true },
+  ...GAMES.map((g): FileItem => ({ name: `${g.slug}/`, section: gameSection(g.slug), icon: Folder, parent: 'games' })),
   { id: 'writing', name: 'writing/', section: 'writing', icon: Folder, isContainer: true },
   { id: 'writing-essays', name: 'essays/', section: '', icon: Folder, isContainer: true, parent: 'writing' },
   { name: 'on-forgetting.md', section: 'writing-essays-on-forgetting', icon: File, parent: 'writing-essays' },

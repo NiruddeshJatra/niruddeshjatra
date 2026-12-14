@@ -1,3 +1,4 @@
+import { gameForSection, openGame } from "@/games/manifest";
 import { useState, useEffect, useCallback, lazy, Suspense } from "react";
 import { flushSync } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -65,6 +66,11 @@ const Index = ({ forceSection }: IndexProps = {}) => {
     (section: string) => {
       const target = section === "welcome" ? "/" : `/${section}`;
       if (location.pathname === target) return;
+      const game = gameForSection(section);
+      if (game) {
+        openGame(game.slug);
+        return;
+      }
       if (ARTICLE_SECTIONS.has(section)) {
         firePortal({ destination: '> Entering the tech world', onComplete: () => navigate(target) });
       } else {

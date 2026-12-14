@@ -28,6 +28,12 @@ export const SECTION_ALIASES: Record<string, string> = (() => {
     const leaf = f.section.split('/').pop();
     if (leaf && !(leaf in map)) map[leaf] = f.section;
   }
+  // Games open by their bare name too ('cd snake', 'cd arczero').
+  for (const f of files) {
+    if (!f.section.startsWith('games/')) continue;
+    const leaf = f.section.split('/').pop();
+    if (leaf && !(leaf in map)) map[leaf] = f.section;
+  }
   // Friendlier spellings people actually type.
   map['tech'] = 'writing/tech-articles';
   map['articles'] = 'writing/tech-articles';
