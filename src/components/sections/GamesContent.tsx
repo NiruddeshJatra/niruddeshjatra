@@ -181,14 +181,20 @@ const GamesContent = () => {
           playable
           fill
           corner={ANDROID.has(game.slug) && (
+            // a 44px tap area (the mobile minimum) around a smaller 30px drawn box
             <a
               href={`${APK_RELEASES}/${game.slug}.apk`}
               aria-label={`download ${game.title.toLowerCase()} for android`}
               title="android app (.apk)"
-              className="flex items-center justify-center w-[38px] h-[38px] border rounded-[2px] transition-[filter] duration-150 hover:brightness-150 focus-visible:outline-none focus-visible:ring-1"
-              style={{ color: game.theme?.accent, borderColor: game.theme?.accent }}
+              className="group/apk -mr-[7px] -mb-[3px] flex items-center justify-center w-11 h-11 focus-visible:outline-none"
+              style={{ color: game.theme?.accent }}
             >
-              <Download size={16} aria-hidden="true" />
+              <span
+                className="flex items-center justify-center w-[30px] h-[30px] border rounded-[2px] transition-[filter] duration-150 group-hover/apk:brightness-150 group-focus-visible/apk:ring-1"
+                style={{ borderColor: game.theme?.accent }}
+              >
+                <Download size={14} aria-hidden="true" />
+              </span>
             </a>
           )}
         />
