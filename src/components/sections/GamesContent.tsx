@@ -1,4 +1,5 @@
 import React from "react";
+import { Download } from "lucide-react";
 import { openGame } from "@/games/manifest";
 import SEO from "../SEO";
 import SectionCard, { type CardTheme } from "./SectionCard";
@@ -129,7 +130,7 @@ const GAMES: Game[] = [
 ];
 
 // the pygame classics have android apps; arczero doesn't
-const ANDROID = GAMES.filter((game) => ["tic-tac-toe", "dots-and-boxes", "guess-the-number", "snake"].includes(game.slug));
+const ANDROID = new Set(["tic-tac-toe", "dots-and-boxes", "guess-the-number", "snake"]);
 
 const GamesContent = () => {
   // Every game opens through the same portal ArcZero uses: a scramble into
@@ -179,27 +180,20 @@ const GamesContent = () => {
           titleSize="clamp(1.35rem, 4vw, 1.85rem)"
           playable
           fill
+          corner={ANDROID.has(game.slug) && (
+            <a
+              href={`${APK_RELEASES}/${game.slug}.apk`}
+              aria-label={`download ${game.title.toLowerCase()} for android`}
+              title="android app (.apk)"
+              className="flex items-center justify-center w-[38px] h-[38px] border rounded-[2px] transition-[filter] duration-150 hover:brightness-150 focus-visible:outline-none focus-visible:ring-1"
+              style={{ color: game.theme?.accent, borderColor: game.theme?.accent }}
+            >
+              <Download size={16} aria-hidden="true" />
+            </a>
+          )}
         />
       ))}
     </div>
-
-    <div className="text-phosphor-dim text-sm mt-8 mb-2 font-mono">// on android</div>
-    <p className="pl-2 text-phosphor-dim text-xs font-mono leading-relaxed max-w-xl">
-      each classic is also an android app: full screen, and it plays offline
-      once opened.{" "}
-      {ANDROID.map((game, k) => (
-        <React.Fragment key={game.slug}>
-          <a
-            href={`${APK_RELEASES}/${game.slug}.apk`}
-            className="text-phosphor hover:underline"
-          >
-            {game.title.toLowerCase()}
-          </a>
-          {k < ANDROID.length - 1 ? " · " : ""}
-        </React.Fragment>
-      ))}
-      . android asks once to allow installs from your browser.
-    </p>
 
     <div className="text-phosphor-dim text-sm mt-10 mb-4 font-mono">// in development</div>
 
