@@ -32,6 +32,9 @@ interface Game {
   theme: CardTheme;
 }
 
+// built in the games repo (build.py --apk) and attached to its latest release
+const APK_RELEASES = "https://github.com/NiruddeshJatra/games/releases/latest/download";
+
 const GAMES: Game[] = [
   {
     slug: "arczero",
@@ -125,6 +128,9 @@ const GAMES: Game[] = [
   },
 ];
 
+// the pygame classics have android apps; arczero doesn't
+const ANDROID = GAMES.filter((game) => ["tic-tac-toe", "dots-and-boxes", "guess-the-number", "snake"].includes(game.slug));
+
 const GamesContent = () => {
   // Every game opens through the same portal ArcZero uses: a scramble into
   // "<game> standby", then the game's own page.
@@ -176,6 +182,24 @@ const GamesContent = () => {
         />
       ))}
     </div>
+
+    <div className="text-phosphor-dim text-sm mt-8 mb-2 font-mono">// on android</div>
+    <p className="pl-2 text-phosphor-dim text-xs font-mono leading-relaxed max-w-xl">
+      each classic is also an android app: full screen, and it plays offline
+      once opened.{" "}
+      {ANDROID.map((game, k) => (
+        <React.Fragment key={game.slug}>
+          <a
+            href={`${APK_RELEASES}/${game.slug}.apk`}
+            className="text-phosphor hover:underline"
+          >
+            {game.title.toLowerCase()}
+          </a>
+          {k < ANDROID.length - 1 ? " · " : ""}
+        </React.Fragment>
+      ))}
+      . android asks once to allow installs from your browser.
+    </p>
 
     <div className="text-phosphor-dim text-sm mt-10 mb-4 font-mono">// in development</div>
 
