@@ -1,0 +1,50 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "space.niruddeshjatra.tictactoe",
+      "sha256_cert_fingerprints": [
+        "3B:1D:78:7A:C4:4F:12:96:42:89:07:50:F5:5D:0D:90:6F:7A:18:C5:15:9A:81:4C:90:22:03:F4:BB:60:04:B0"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "space.niruddeshjatra.dotsandboxes",
+      "sha256_cert_fingerprints": [
+        "3B:1D:78:7A:C4:4F:12:96:42:89:07:50:F5:5D:0D:90:6F:7A:18:C5:15:9A:81:4C:90:22:03:F4:BB:60:04:B0"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "space.niruddeshjatra.guessthenumber",
+      "sha256_cert_fingerprints": [
+        "3B:1D:78:7A:C4:4F:12:96:42:89:07:50:F5:5D:0D:90:6F:7A:18:C5:15:9A:81:4C:90:22:03:F4:BB:60:04:B0"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "space.niruddeshjatra.snake",
+      "sha256_cert_fingerprints": [
+        "3B:1D:78:7A:C4:4F:12:96:42:89:07:50:F5:5D:0D:90:6F:7A:18:C5:15:9A:81:4C:90:22:03:F4:BB:60:04:B0"
+      ]
+    }
+  }
+]
